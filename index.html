@@ -1,4 +1,4 @@
-<!doctype html><html lang="si"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover"><title>උසස් පෙළ භෞතික විද්‍යාව MCQ</title>
+<!doctype html><html lang="si"><head><meta charset="utf-8"><meta name="color-scheme" content="light dark"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover"><title>උසස් පෙළ භෞතික විද්‍යාව MCQ</title>
 <style>
 :root{color-scheme:light dark;--bg:#eef3f1;--card:#fff;--ink:#132a2c;--muted:#56706f;--line:#cbdad6;--accent:#12636b;--on:#fff;--ok:#1d7a3a;--no:#b3261e;--sel:#d8ecea}
 @media(prefers-color-scheme:dark){:root{--bg:#0f1d1f;--card:#17292b;--ink:#e3eeeb;--muted:#9bb5b2;--line:#2f484b;--accent:#6fc7c4;--on:#08201f;--ok:#68d08a;--no:#ff8d84;--sel:#22474a}}
@@ -11,62 +11,63 @@ button.main{background:var(--accent);border-color:var(--accent);color:var(--on);
 header{display:flex;flex-wrap:wrap;gap:4px;align-items:center;padding:4px}
 h1{font-size:15px;margin:0;flex:1 1 200px}
 header div{display:flex;gap:4px;flex-wrap:wrap}
-.wrap{padding:0 4px 4px;display:grid;grid-template-columns:minmax(0,1fr) 250px;gap:4px;align-items:start}
-main{grid-row:1;grid-column:1;display:flex;flex-direction:column;gap:4px;min-width:0}
-aside{grid-row:1;grid-column:2;position:sticky;top:0;max-height:100vh;overflow:auto;background:var(--card);border:1px solid var(--line);padding:6px;display:flex;flex-direction:column;gap:4px}
-.clock{position:relative;width:100%;max-width:240px;margin:auto}
-.clock svg{display:block;width:100%;aspect-ratio:1}
-.time{position:absolute;inset:0;display:flex;flex-direction:column;align-items:center;justify-content:center;pointer-events:none}
-.time b{font-size:28px;font-variant-numeric:tabular-nums}
-.time small{color:var(--muted)}
-.marks{text-align:center}.marks b{font-size:22px}.marks small{display:block;color:var(--muted)}
-.row{display:flex;gap:4px}.row button{flex:1}
-#grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(32px,1fr));gap:2px}
-#grid button{padding:5px 0;font-size:13px}
-#grid .sel{background:var(--sel);border-color:var(--accent)}
-#grid .ok{background:var(--ok);color:var(--card)}#grid .no{background:var(--no);color:var(--card)}
-#more{display:none}
-.q{background:var(--card);border:1px solid var(--line);padding:2px;scroll-margin-top:var(--top,0px)}
-.q h2{font-size:12px;font-weight:600;color:var(--muted);margin:0 2px;line-height:1.5}
-.q .img{background:#fff;overflow-x:auto;cursor:zoom-in}
+.wrap{padding:0 4px 4px}
+main{display:flex;flex-direction:column;gap:16px;min-width:0}
+main h3{margin:6px 2px -8px;font-size:15px;color:var(--accent);border-bottom:2px solid var(--accent)}
+aside{position:sticky;top:0;z-index:5;background:var(--card);border:1px solid var(--line);padding:2px 4px;margin-bottom:8px;display:flex;align-items:center;gap:8px}
+#clock{display:flex;align-items:center;justify-content:center;gap:8px;padding:4px;user-select:none;-webkit-user-select:none;-webkit-touch-callout:none}
+#clock[hidden]{display:none}
+#clock svg{width:36px;height:36px;flex:none}
+#clock b{font-size:22px;font-variant-numeric:tabular-nums}
+#clock.running{border-color:var(--accent);animation:glow 2s ease-in-out infinite}
+#clock.low b{color:var(--no)}
+#hold{opacity:0}
+#clock.holding #hold{opacity:1;animation:fill .7s linear forwards}
+.marks{flex:1;text-align:center;white-space:nowrap}.marks b{font-size:18px}.marks small{color:var(--muted);margin-left:8px}
+.q{background:var(--card);border:1px solid var(--line);padding:2px;scroll-margin-top:48px}
+.q h2{font-size:11px;font-weight:400;color:var(--muted);margin:0 2px;line-height:1.5}
+.q .img{color-scheme:only light;background:#fff;overflow-x:auto;cursor:zoom-in}
 .q img{display:block;width:var(--z,100%);height:auto}
 @media(min-width:801px){.q img{max-width:max(calc(var(--w)*var(--k,1.25)*1px),calc((100vh - 70px)*var(--r)*var(--k,1.25)/1.25));margin:auto}}
 .opts{display:grid;grid-template-columns:repeat(5,1fr) auto;gap:2px;margin-top:2px}
-.opts button{min-height:36px;padding:2px 8px}
-.opts .sel{background:var(--sel);border-color:var(--accent);box-shadow:inset 0 0 0 2px var(--accent);font-weight:700}
-.opts .ok{border-color:var(--ok);box-shadow:inset 0 0 0 3px var(--ok);opacity:1}
-.opts .no{border-color:var(--no);box-shadow:inset 0 0 0 3px var(--no);opacity:1}
-.res{font-weight:700;font-size:13px;margin:0 2px}.res:empty{display:none}
+/* answers stay quiet so the question is what the eye lands on */
+.opts button{min-height:36px;padding:2px 8px;background:transparent;border-color:transparent;border-bottom-color:var(--line);color:var(--muted);font-size:14px}
+@media(hover:hover){.opts button:not(:disabled):hover{color:var(--ink);border-color:var(--line)}}
+.opts .sel{background:color-mix(in srgb,var(--accent) 14%,transparent);border-color:transparent;border-bottom:2px solid color-mix(in srgb,var(--accent) 70%,transparent);color:var(--ink);font-weight:700}
+.opts .ok{background:color-mix(in srgb,var(--ok) 12%,transparent);border:2px solid color-mix(in srgb,var(--ok) 70%,transparent);color:var(--ink);opacity:1}
+.opts .no{background:color-mix(in srgb,var(--no) 10%,transparent);border:2px solid color-mix(in srgb,var(--no) 60%,transparent);color:var(--ink);opacity:1}
 .empty{text-align:center;color:var(--muted);padding:20px 0}
 dialog{width:100vw;max-width:100vw;height:100dvh;max-height:100dvh;border:0;padding:0;background:#fff}
 dialog div{width:100%;height:100%;overflow:auto;display:flex;align-items:flex-start}
 dialog img{width:100%;height:auto;margin:auto 0;cursor:zoom-in;flex:none}
 dialog img.big{width:max(200%,800px);cursor:zoom-out}
 dialog button{position:fixed;right:10px;bottom:calc(10px + env(safe-area-inset-bottom));background:#132a2c;color:#fff;font-size:17px;padding:10px 18px}
+button{transition:transform .08s,background-color .2s,box-shadow .2s}
+button:not(:disabled):active{transform:scale(.93)}
+#clock.holding:active{transform:none}
+.q{animation:rise .3s ease-out}
+.opts .pop{animation:pop .35s cubic-bezier(.3,2,.5,1)}
+.opts .win{animation:win .6s ease-out}
+.opts .lose{animation:shake .4s}
+.marks b{display:inline-block}.marks b.bump{animation:pop .4s cubic-bezier(.3,2,.5,1)}
+.bit{position:fixed;z-index:20;width:8px;height:8px;pointer-events:none}
+@keyframes rise{from{opacity:0;transform:translateY(12px)}}
+@keyframes pop{50%{transform:scale(1.18)}}
+@keyframes win{0%{transform:scale(1)}40%{transform:scale(1.15);box-shadow:inset 0 0 0 3px var(--ok),0 0 18px var(--ok)}}
+@keyframes shake{20%,60%{transform:translateX(-6px)}40%,80%{transform:translateX(6px)}}
+@keyframes glow{50%{box-shadow:0 0 10px var(--accent)}}
+@keyframes fill{from{stroke-dashoffset:100}to{stroke-dashoffset:0}}
+@media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}#clock.holding #hold{animation:fill .7s linear forwards!important}}
 @media(max-width:800px){
  .wrap{display:block;padding:0}
  h1{display:none}
  header{padding:2px}
  header div{width:100%;flex-wrap:nowrap;gap:2px}header select,header button{min-width:0;font-size:13px;padding:4px 2px;white-space:nowrap}
- #mode{flex:1}
- aside{top:0;z-index:5;margin-bottom:2px;max-height:100dvh;padding:2px;display:grid;grid-template-columns:36px auto minmax(max-content,1fr) auto auto auto;align-items:center;gap:4px}
- .clock,aside>.row:not(#extra){display:contents}
- .clock svg{grid-column:1;grid-row:1;width:36px}
- .time{position:static;grid-column:2;grid-row:1}.time b{font-size:18px}.time small{display:none}
- .marks{grid-column:3;grid-row:1;text-align:center;white-space:nowrap}.marks b{font-size:15px}.marks small{display:none}
- #go{grid-column:4;grid-row:1}#all{grid-column:5;grid-row:1}
- aside button{white-space:nowrap;padding:6px 8px;font-size:13px}
- #more{display:block;grid-column:6;grid-row:1}
- #grid,#extra{display:none}
- aside.open #grid{display:grid;grid-column:1/-1}
- aside.open #extra{display:flex;grid-column:1/-1}
- aside.open .clock svg{grid-column:1/-1;grid-row:2;width:min(240px,65vw);margin:auto}
- aside.open .marks small{display:block}
- main{gap:2px}
-}
-@media(max-width:360px){
- .clock svg{display:none}aside.open .clock svg{display:block}
- aside button{padding:6px 5px}
+ #mode,#pick{flex:1}
+ aside{gap:4px;padding:2px}
+ #clock{padding:2px 6px;gap:5px}#clock svg{width:30px;height:30px}#clock b{font-size:17px}
+ .marks b{font-size:16px}.marks small{display:none}
+ aside button{white-space:nowrap;font-size:13px}
  .q{border-width:1px 0;padding:0}
  .opts button{padding:2px}.opts .rev{padding:2px 8px}
 }
@@ -76,19 +77,22 @@ dialog button{position:fixed;right:10px;bottom:calc(10px + env(safe-area-inset-b
 <div><select id="mode" aria-label="ආකාරය"><option value="paper">සම්පූර්ණ ප්‍රශ්න පත්‍රය</option><option value="lesson">පාඩම් අනුව</option></select>
 <select id="pick" aria-label="තෝරන්න"></select>
 <button id="wrong">වැරදුණු ප්‍රශ්න</button>
-<button id="size" title="ප්‍රශ්න විශාල කරන්න"></button></div>
+<button id="mute" aria-label="ශබ්දය"></button></div>
 </header>
 <div class="wrap">
 <aside id="side">
- <div class="clock">
-  <svg id="dial" viewBox="0 0 200 200" role="img" aria-label="ඔරලෝසුව"></svg>
-  <div class="time"><b id="left"></b><small>ඉතිරි කාලය</small></div>
- </div>
+ <button id="clock" title="තට්ටු කරන්න: ආරම්භ / නැවතුම් · අල්ලා සිටින්න: යළි සකසන්න">
+  <svg viewBox="0 0 100 100" aria-hidden="true">
+   <circle cx="50" cy="50" r="42" fill="none" stroke="var(--line)" stroke-width="10"/>
+   <circle id="arc" cx="50" cy="50" r="42" fill="none" stroke="var(--accent)" stroke-width="10" pathLength="100" transform="rotate(-90 50 50)"/>
+   <circle id="hold" cx="50" cy="50" r="42" fill="none" stroke="var(--no)" stroke-width="12" pathLength="100" stroke-dasharray="100" transform="rotate(-90 50 50)"/>
+   <text id="icon" x="50" y="62" text-anchor="middle" font-size="34" fill="var(--ink)"></text>
+  </svg>
+  <b id="left"></b>
+ </button>
  <div class="marks"><b id="marks"></b><small id="count"></small></div>
- <div class="row"><button id="go" class="main"></button><button id="all" title="සියලු පිළිතුරු බලන්න">සියල්ල</button></div>
- <div class="row" id="extra"><button id="reset">නැවත අරඹන්න</button></div>
- <div id="grid"></div>
- <button id="more" aria-expanded="false" aria-label="ඔරලෝසුව හා ප්‍රශ්න">▾</button>
+ <button id="all" title="සියලු පිළිතුරු බලන්න">සියල්ල</button>
+ <button id="reset" title="නැවත අරඹන්න" aria-label="නැවත අරඹන්න">↺</button>
 </aside>
 <main id="list"></main>
 </div>
@@ -108,36 +112,64 @@ PAPERS.forEach(p=>{
     all.push({id:'physics'+p.year+'-'+n,year:p.year,n,ans,lesson:lessonOf[n],w:SIZES[p.year][i][0],h:SIZES[p.year][i][1],img:`images/physics/${p.year}/${n}.webp`});});
 });
 
-let qs=[],st,key,dur,cards=[],navs=[],hand,arc,dots,tick=0;
+let qs=[],st,key,dur,timed,cards=[],tick=0,wrongState;
 const el=(tag,props={},...kids)=>{const e=Object.assign(document.createElement(tag),props);e.append(...kids);return e};
-const svg=(tag,a)=>{const e=document.createElementNS('http://www.w3.org/2000/svg',tag);for(const k in a)e.setAttribute(k,a[k]);return e};
-const point=(f,r)=>{const a=f*2*Math.PI-Math.PI/2;return[100+r*Math.cos(a),100+r*Math.sin(a)]};
 const elapsed=()=>Math.min(dur,st.acc+(st.start?Date.now()-st.start:0));
-const timeUp=()=>elapsed()>=dur;
+const timeUp=()=>timed&&elapsed()>=dur;
 const good=(q,c)=>q.ans.includes(c);
 const save=()=>{if(key!=='wrong')write('mcq2:'+key,st)};
 
-function drawDial(){
-  const d=$('dial');d.replaceChildren();
-  d.append(svg('circle',{cx:100,cy:100,r:88,fill:'none',stroke:'var(--line)','stroke-width':12}));
-  arc=svg('circle',{cx:100,cy:100,r:88,fill:'none',stroke:'var(--accent)','stroke-width':12,pathLength:100,transform:'rotate(-90 100 100)'});
-  d.append(arc);
-  for(let i=0;i<60;i++){const [x1,y1]=point(i/60,i%5?77:73),[x2,y2]=point(i/60,80);
-    d.append(svg('line',{x1,y1,x2,y2,stroke:'var(--muted)','stroke-width':i%5?.6:1.6}));}
-  for(let i=0;i<4;i++){const [x,y]=point(i/4,62),t=svg('text',{x,y:y+3.5,'text-anchor':'middle','font-size':10,fill:'var(--muted)'});
-    t.textContent=i?Math.round(dur*i/4/60000):Math.round(dur/60000);d.append(t);}
-  dots=svg('g',{});
-  hand=svg('line',{x1:100,y1:2,x2:100,y2:30,stroke:'var(--no)','stroke-width':3,'stroke-linecap':'round'});
-  d.append(hand,dots);
+// ---------- sound and motion (synthesised, no audio files) ----------
+let muted=read('mcqMute',false),audio,streak=0;
+function note(freq,at=0,len=.12,type='sine',vol=.18,to){
+  if(muted)return;
+  try{
+    audio=audio||new (window.AudioContext||window.webkitAudioContext)();
+    if(audio.state==='suspended')audio.resume();
+    const t=audio.currentTime+at,o=audio.createOscillator(),g=audio.createGain();
+    o.type=type;o.frequency.setValueAtTime(freq,t);
+    if(to)o.frequency.exponentialRampToValueAtTime(to,t+len);
+    g.gain.setValueAtTime(vol,t);g.gain.exponentialRampToValueAtTime(.001,t+len);
+    o.connect(g).connect(audio.destination);o.start(t);o.stop(t+len);
+  }catch(e){}
+}
+const sfx={
+  tap:()=>note(520,0,.06,'triangle',.14,760),
+  pick:c=>{note(440*2**(c*2/12),0,.09,'triangle');note(880*2**(c*2/12),.04,.08,'sine',.08);},
+  right:n=>{const up=2**(Math.min(n,8)/12);[523,659,784,1047].forEach((f,i)=>note(f*up,i*.07,.22,'triangle'));note(2093*up,.3,.35,'sine',.07);},
+  wrong:()=>{note(220,0,.18,'sawtooth',.09,150);note(160,.12,.25,'sine',.16,90);},
+  start:()=>{note(392,0,.1);note(784,.09,.18);},
+  stop:()=>{note(784,0,.1);note(392,.09,.18);},
+  reset:()=>note(900,0,.35,'triangle',.14,180),
+  win:()=>[523,659,784,659,784,1047,1319].forEach((f,i)=>note(f,i*.11,.3,'triangle')),
+  end:()=>[660,660,440].forEach((f,i)=>note(f,i*.25,.2,'square',.08))
+};
+const calm=matchMedia('(prefers-reduced-motion:reduce)');
+const replay=(e,c)=>{e.classList.remove(c);void e.offsetWidth;e.classList.add(c);};
+function burst(x,y,n=18,spread=70){
+  if(calm.matches)return;
+  const colors=['#ffd23f','#3bceac','#ee4266','#5b8cff','#68d08a'];
+  for(let i=0;i<n;i++){
+    const b=el('i',{className:'bit'});b.style.cssText=`left:${x}px;top:${y}px;background:${colors[i%5]}`;
+    document.body.append(b);
+    const a=Math.random()*2*Math.PI,d=spread*(.4+Math.random());
+    b.animate([{transform:'none',opacity:1},{transform:`translate(${Math.cos(a)*d}px,${Math.sin(a)*d+40}px) rotate(${Math.random()*540}deg)`,opacity:0}],
+      {duration:600+Math.random()*400,easing:'cubic-bezier(.1,.7,.4,1)'}).onfinish=()=>b.remove();
+  }
 }
 
 function load(){
   const mode=$('mode').value;
   if(key&&st.start){st.acc=elapsed();st.start=null;save();}   // pause the set being left
-  if(mode==='wrong'){qs=all.filter(q=>saved[q.id]===false);key='wrong';}
-  else{const k=mode==='lesson'?'lesson':'year';qs=all.filter(q=>String(q[k])===$('pick').value);key=mode+':'+$('pick').value;}
-  st=Object.assign({ans:{},rev:{},acc:0,start:null},key==='wrong'?{}:read('mcq2:'+key,{}));
-  dur=Math.max(1,qs.length)*PER_Q;
+  if(mode==='wrong'){
+    const v=$('pick').value;
+    qs=all.filter(q=>saved[q.id]===false&&(v==='all'||q.lesson===v))
+      .sort((a,b)=>UNITS.indexOf(a.lesson)-UNITS.indexOf(b.lesson)||a.year-b.year||a.n-b.n);
+    key='wrong';
+  }else{const k=mode==='lesson'?'lesson':'year';qs=all.filter(q=>String(q[k])===$('pick').value);key=mode+':'+$('pick').value;}
+  st=key==='wrong'?wrongState:Object.assign({ans:{},rev:{},acc:0,start:null},read('mcq2:'+key,{}));
+  timed=mode==='paper';$('clock').hidden=!timed;
+  dur=Math.max(1,qs.length)*PER_Q;streak=0;
   cards=qs.map((q,i)=>{
     const im=el('img',{width:q.w,height:q.h,loading:i<2?'eager':'lazy',decoding:'async',src:q.img,alt:`${q.year} ප්‍රශ්නය ${q.n}`});
     im.style.setProperty('--w',q.w);im.style.setProperty('--r',q.w/q.h);
@@ -145,14 +177,18 @@ function load(){
     for(let c=1;c<=5;c++){const b=el('button',{textContent:c});b.dataset.c=c;opts.append(b);}
     opts.append(el('button',{className:'rev',textContent:'පිළිතුර',title:'පිළිතුර බලන්න'}));
     const card=el('article',{className:'q'},
-      el('h2',{textContent:`${i+1}. ${q.year} ප්‍රශ්නය ${q.n} · ${q.lesson}`}),
-      el('div',{className:'img',tabIndex:0,role:'button',ariaLabel:'විශාල කර බලන්න'},im),opts,el('div',{className:'res'}));
+      el('h2',{textContent:`${q.n}. ${mode==='paper'?q.lesson:q.year}`}),
+      el('div',{className:'img',tabIndex:0,role:'button',ariaLabel:'විශාල කර බලන්න'},im),opts);
     card.dataset.i=i;return card;
   });
-  navs=qs.map((q,i)=>{const b=el('button',{textContent:i+1,title:`${q.year} · ${q.n}`});b.dataset.i=i;return b;});
-  $('list').replaceChildren(...(qs.length?cards:[el('p',{className:'empty',textContent:'වැරදුණු ප්‍රශ්න නැත.'})]));
-  $('grid').replaceChildren(...navs);
-  drawDial();qs.forEach((q,i)=>paint(i));summary();run();
+  const items=[];
+  qs.forEach((q,i)=>{
+    if(mode==='wrong'&&q.lesson!==qs[i-1]?.lesson)
+      items.push(el('h3',{textContent:`${q.lesson} (${qs.filter(x=>x.lesson===q.lesson).length})`}));
+    items.push(cards[i]);
+  });
+  $('list').replaceChildren(...(qs.length?items:[el('p',{className:'empty',textContent:'වැරදුණු ප්‍රශ්න නැත.'})]));
+  qs.forEach((q,i)=>paint(i));summary();run();
 }
 
 function paint(i){
@@ -162,42 +198,36 @@ function paint(i){
     b.className=(a&&a[0]===c?'sel ':'')+(rev?(good(q,c)?'ok':a&&a[0]===c?'no':''):'');
     b.disabled=!!locked;b.setAttribute('aria-pressed',!!(a&&a[0]===c));}
   btns[5].disabled=!!rev;
-  const res=card.querySelector('.res');
-  res.textContent=rev?`${!a?'පිළිතුරු දී නැත':good(q,a[0])?'✓ නිවැරදියි':'✗ වැරදියි'} · නිවැරදි පිළිතුර: ${[...q.ans].map(x=>x).join(' හෝ ')}`:'';
-  res.style.color=rev?(a&&good(q,a[0])?'var(--ok)':'var(--no)'):'';
-  navs[i].className=rev?(a&&good(q,a[0])?'ok':'no'):a?'sel':'';
 }
 
 function summary(){
-  let right=0,done=0,shown=0;dots.replaceChildren();
-  qs.forEach((q,i)=>{const a=st.ans[q.id],rev=st.rev[q.id];
+  let right=0,done=0,shown=0;
+  qs.forEach(q=>{const a=st.ans[q.id],rev=st.rev[q.id];
     if(rev)shown++;
     if(!a)return;done++;
-    if(rev&&good(q,a[0]))right++;
-    if(a[1]==null)return;
-    const [cx,cy]=point(a[1]/dur,88);
-    const c=svg('circle',{cx,cy,r:4.2,fill:rev?(good(q,a[0])?'var(--ok)':'var(--no)'):'var(--ink)',stroke:'var(--card)','stroke-width':1.5});
-    const t=svg('title',{});t.textContent=`ප්‍රශ්නය ${i+1}`;c.append(t);dots.append(c);});
+    if(rev&&good(q,a[0]))right++;});
   const full=qs.length&&shown===qs.length;
-  $('marks').textContent=`${right} / ${qs.length}`;
+  const text=`${right} / ${qs.length}`;
+  if($('marks').textContent!==text){$('marks').textContent=text;replay($('marks'),'bump');}
   $('count').textContent=full?`මුළු ලකුණු ${Math.round(right/qs.length*100)}%`:`ලකුණු · පිළිතුරු දුන් ${done}`;
   $('all').disabled=full||!qs.length;
 }
 
 function clockFace(){
+  if(!timed)return;
   const e=elapsed(),s=Math.ceil((dur-e)/1000),f=e/dur;
   $('left').textContent=[s/3600,s/60%60,s%60].map(v=>String(Math.floor(v)).padStart(2,'0')).join(':');
-  $('left').style.color=s<=600&&e?'var(--no)':'';
-  arc.setAttribute('stroke-dasharray',`${100-f*100} 100`);
-  arc.setAttribute('stroke-dashoffset',-f*100);
-  hand.setAttribute('transform',`rotate(${f*360} 100 100)`);
-  $('go').textContent=timeUp()?'අවසන්':st.start?'❚❚':st.acc?'▶ දිගටම':'▶ අරඹන්න';
-  $('go').disabled=timeUp()||!qs.length;
+  $('arc').setAttribute('stroke-dasharray',`${100-f*100} 100`);
+  $('arc').setAttribute('stroke-dashoffset',-f*100);
+  $('icon').textContent=st.start?'❚❚':'▶';
+  $('clock').classList.toggle('running',!!st.start);
+  $('clock').classList.toggle('low',s<=600);
+  $('clock').setAttribute('aria-label',`${st.start?'නවතන්න':'අරඹන්න'} ${$('left').textContent}`);
 }
 function run(){
   clearTimeout(tick);clockFace();
-  if(!st.start)return;
-  if(timeUp()){st.acc=dur;st.start=null;save();clockFace();qs.forEach((q,i)=>paint(i));return;}
+  if(!timed||!st.start)return;
+  if(timeUp()){st.acc=dur;st.start=null;save();clockFace();qs.forEach((q,i)=>paint(i));sfx.end();return;}
   tick=setTimeout(run,1000-elapsed()%1000+5);
 }
 function reveal(i){
@@ -209,53 +239,76 @@ function reveal(i){
 $('list').onclick=e=>{
   const b=e.target.closest('button,.img'),card=e.target.closest('.q');if(!b||!card)return;
   const i=+card.dataset.i,q=qs[i];
-  if(b.classList.contains('img')){$('big').src=q.img;$('big').className=innerWidth<=800?'big':'';$('zoom').showModal();return;}
-  if(b.classList.contains('rev'))reveal(i);
-  else{
+  if(b.classList.contains('img')){sfx.tap();$('big').src=q.img;$('big').className=innerWidth<=800?'big':'';$('zoom').showModal();return;}
+  const btns=card.querySelectorAll('.opts button');
+  if(b.classList.contains('rev')){
+    reveal(i);
+    const a=st.ans[q.id],ok=a&&good(q,a[0]);
+    [...q.ans].forEach(c=>replay(btns[c-1],'win'));
+    if(ok){streak++;sfx.right(streak);const r=btns[a[0]-1].getBoundingClientRect();burst(r.x+r.width/2,r.y+r.height/2,14+Math.min(streak,8)*4);}
+    else{streak=0;sfx.wrong();if(a)replay(btns[a[0]-1],'lose');}
+  }else{
     if(st.rev[q.id]||timeUp())return;
-    st.ans[q.id]=[+b.dataset.c,st.start||st.acc?elapsed():null];paint(i);
+    st.ans[q.id]=[+b.dataset.c];paint(i);
+    sfx.pick(+b.dataset.c);replay(b,'pop');
   }
   summary();save();
 };
 $('list').onkeydown=e=>{if(e.key==='Enter'&&e.target.classList.contains('img'))e.target.click();};
-let zoom=read('mcqZoom',100);
-function size(z){zoom=z;write('mcqZoom',z);$('list').style.setProperty('--z',z+'%');$('list').style.setProperty('--k',z*1.25/100);$('size').textContent=`🔍 ${z}%`;}
-$('size').onclick=()=>size(zoom>=200?100:zoom+25);
-size(zoom);
-$('grid').onclick=e=>{const b=e.target.closest('button');if(!b)return;
-  toggle(false);cards[b.dataset.i].scrollIntoView();};
-function toggle(open){$('side').classList.toggle('open',open);$('more').setAttribute('aria-expanded',open);
-  $('more').textContent=open?'▴':'▾';}
-$('more').onclick=()=>toggle(!$('side').classList.contains('open'));
-$('go').onclick=()=>{
-  if(st.start){st.acc=elapsed();st.start=null;}else st.start=Date.now();
+function soundIcon(){$('mute').textContent=muted?'🔇':'🔊';}
+$('mute').onclick=()=>{muted=!muted;write('mcqMute',muted);soundIcon();sfx.tap();};
+soundIcon();
+// clock: tap = start / stop, hold = reset the time
+let holdTimer,held=false;
+const release=()=>{clearTimeout(holdTimer);$('clock').classList.remove('holding');};
+function resetTime(){
+  held=true;release();st.acc=0;st.start=null;save();run();qs.forEach((q,i)=>paint(i));
+  sfx.reset();navigator.vibrate?.(60);
+}
+function hold(){held=false;$('clock').classList.add('holding');clearTimeout(holdTimer);holdTimer=setTimeout(resetTime,700);}
+$('clock').onpointerdown=e=>{if(!e.button)hold();};
+$('clock').onpointerup=$('clock').onpointerleave=$('clock').onpointercancel=release;
+$('clock').oncontextmenu=e=>e.preventDefault();
+$('clock').onkeydown=e=>{if(e.key==='Delete'||e.key==='Backspace')resetTime();};
+$('clock').onclick=()=>{
+  if(held){held=false;return;}
+  if(!qs.length||timeUp())return sfx.wrong();
+  if(st.start){st.acc=elapsed();st.start=null;sfx.stop();}else{st.start=Date.now();sfx.start();}
   save();run();
 };
 $('all').onclick=()=>{
   if(!confirm('සියලු පිළිතුරු පෙන්වන්නද? ඉන්පසු පිළිතුරු වෙනස් කළ නොහැක.'))return;
   if(st.start){st.acc=elapsed();st.start=null;}
   qs.forEach((q,i)=>reveal(i));summary();save();run();
+  const right=qs.filter(q=>st.ans[q.id]&&good(q,st.ans[q.id][0])).length;
+  if(right*2>=qs.length){sfx.win();burst(innerWidth/2,innerHeight/3,90,260);}else sfx.right(0);
 };
 $('reset').onclick=()=>{
   if(!confirm('පිළිතුරු හා කාලය මකා නැවත අරඹන්නද?'))return;
-  st={ans:{},rev:{},acc:0,start:null};save();
-  if(key==='wrong')key=null;       // rebuild the list from the latest results
-  load();scrollTo(0,0);
+  if(key==='wrong')wrongState={ans:{},rev:{}};
+  else{st={ans:{},rev:{},acc:0,start:null};save();}
+  st.start=null;sfx.reset();load();scrollTo(0,0);
 };
 $('big').onclick=()=>$('big').classList.toggle('big');
-$('close').onclick=()=>$('zoom').close();
+$('close').onclick=()=>{sfx.tap();$('zoom').close();};
 
 function picks(){
-  const v=$('mode').value==='lesson'?UNITS.filter(u=>all.some(q=>q.lesson===u)):[...new Set(all.map(q=>q.year))];
-  $('pick').hidden=false;$('pick').replaceChildren(...v.map(x=>new Option(x,x)));load();
+  const mode=$('mode').value;
+  if(mode==='wrong'){
+    const wrong=all.filter(q=>saved[q.id]===false),count=u=>wrong.filter(q=>q.lesson===u).length;
+    $('pick').replaceChildren(new Option(`සියලු පාඩම් (${wrong.length})`,'all'),
+      ...UNITS.filter(count).map(u=>new Option(`${u} (${count(u)})`,u)));
+  }else{
+    const v=mode==='lesson'?UNITS.filter(u=>all.some(q=>q.lesson===u)):[...new Set(all.map(q=>q.year))];
+    $('pick').replaceChildren(...v.map(x=>new Option(x,x)));
+  }
+  load();
 }
-$('mode').onchange=picks;$('pick').onchange=load;
+$('mode').onchange=()=>{sfx.tap();if($('mode').value==='wrong')wrongState={ans:{},rev:{}};picks();};
+$('pick').onchange=()=>{sfx.tap();load();};
 $('wrong').onclick=()=>{
   if(!$('mode').querySelector('[value=wrong]'))$('mode').add(new Option('වැරදුණු ප්‍රශ්න','wrong'));
-  $('mode').value='wrong';$('pick').hidden=true;load();
+  $('mode').value='wrong';$('mode').onchange();scrollTo(0,0);
 };
-// keep jumped-to questions clear of the sticky bar on phones
-new ResizeObserver(()=>{if(!$('side').classList.contains('open'))
-  document.documentElement.style.setProperty('--top',innerWidth<=800?$('side').offsetHeight+2+'px':'0px');}).observe($('side'));
 picks();
 </script></body></html>
